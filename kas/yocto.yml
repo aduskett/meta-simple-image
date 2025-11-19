@@ -1,0 +1,33 @@
+header:
+  version: 19
+
+distro: simpleimage
+machine: qemuarm64
+target:
+  - simple-image
+
+repos:
+  bitbake:
+    url: "https://git.openembedded.org/bitbake"
+    branch: master-next
+    signed: false
+    layers:
+      .: disabled
+
+  openembedded-core:
+    url: "https://github.com/aduskett/openembedded-core.git"
+    branch: dnf5
+    signed: false
+    layers:
+      meta:
+
+  meta-simpleimage:
+    path: "./"
+    layers:
+      meta-simple:
+      meta-simple/meta-simpleimage:
+
+local_conf_header:
+  local-stuff: |
+    PACKAGE_CLASSES = "package_rpm"
+    TCLIBC = "musl"
