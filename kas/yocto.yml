@@ -1,22 +1,22 @@
 header:
-  version: 19
+  version: 23
 
 distro: simpleimage
-machine: qemuarm64
+machine: qemux86-64
 target:
-  - simple-image
+  - simple-tiny-image
 
 repos:
   bitbake:
     url: "https://git.openembedded.org/bitbake"
-    branch: master-next
+    branch: master
     signed: false
     layers:
       .: disabled
 
   openembedded-core:
-    url: "https://github.com/aduskett/openembedded-core.git"
-    branch: dnf5
+    url: "https://git.openembedded.org/openembedded-core"
+    branch: master
     signed: false
     layers:
       meta:
@@ -26,8 +26,3 @@ repos:
     layers:
       meta-simple:
       meta-simple/meta-simpleimage:
-
-local_conf_header:
-  local-stuff: |
-    PACKAGE_CLASSES = "package_rpm"
-    TCLIBC = "musl"
